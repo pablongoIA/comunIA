@@ -1,11 +1,20 @@
-<div align="center">
+# KastorClone MVP
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Este es el código fuente del MVP para la administración de comunidades.
 
-  <h1>Built with AI Studio</h2>
+## Arquitectura (Adaptación al Entorno de Previsualización)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Dado que este entorno de previsualización (AI Studio) utiliza un contenedor de puerto único para renderizar la aplicación web directamente, **el stack original solicitado (Next.js + NestJS) ha sido unificado en una arquitectura React SPA (Vite) + Express + Node.js en un solo servidor**. 
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Mantenemos la **arquitectura modular sugerida** (Controladores, Servicios, Rutas) y utilizamos **Prisma ORM** con SQLite para que puedas probarlo ahora mismo sin necesidad de provisionar una base de datos externa PostgreSQL. 
 
-</div>
+El código está estructurado para que puedas migrarlo fácilmente a NestJS/Next.js o correrlo en un VPS con PostgreSQL (cambiando el provider en `prisma/schema.prisma`).
+
+### Características Implementadas:
+- **Autenticación**: JWT con roles (Admin, Administrador de Comunidad, Residente).
+- **Gestión**: Comunidades, Unidades y Usuarios.
+- **Tickets Automáticos**: Reglas de palabras clave que asignan prioridad, categoría y auto-asignan según el título.
+- **Gastos Comunes**: Visión básica de cobros por unidad.
+- **Comunicados**: Anuncios por comunidad.
+- **Scripts de Seed**: Datos iniciales listos para probar (ver archivo /prisma/seed.ts).
+- **Despliegue**: Se incluyen `Dockerfile` y `docker-compose.yml` listos para usar en un VPS.
